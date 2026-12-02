@@ -111,7 +111,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
 .feat p{font-size:17px}
 .feat .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--rio);margin-bottom:8px}
 .alt{background:var(--sf)}
-.mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:820px}
 .mas div{border-top:2px solid var(--rio);padding-top:12px}
 .mas span{color:var(--mut)}
 @media(max-width:760px){
@@ -282,14 +282,17 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
     <figure class="dev cel" style="margin:0"><img src="img/oleaje-cielo.jpg" alt="Gráficos de oleaje y nubosidad de Buenos Aires para 72 horas" loading="lazy"></figure>
   </div></section>
   <section class="band"><div class="feat">
+    <div class="txt"><span class="tag">Radar y mapa del tiempo</span><h2>Ver venir el frente</h2><p>El mapa de viento y lluvia de Windy para toda la región, con el modelo ECMWF: sirve para ver llegar un frente, un pampero o una sudestada.</p><p>Y el radar meteorológico de Ezeiza del SMN, para saber si hay tormenta cerca.</p></div>
+    <figure class="dev cel" style="margin:0"><img src="img/mapa-viento.jpg" alt="Mapa de viento de Windy sobre el Río de la Plata con 10 nudos del sur en Buenos Aires" loading="lazy"></figure>
+  </div></section>
+  <section class="band alt"><div class="feat rev">
     <div class="txt"><span class="tag">Radioavisos</span><h2>Los avisos del SHN, ordenados</h2><p>Los avisos a los navegantes del Servicio de Hidrografía Naval, separados en críticos y de precaución: balizamiento, dragados, buceo y embarcaciones hundidas.</p></div>
     <figure class="dev cel" style="margin:0"><img src="img/radioavisos.jpg" alt="Radioavisos del SHN agrupados en críticos y de precaución" loading="lazy"></figure>
   </div></section>
 
-  <section class="band alt"><div class="wrap">
+  <section class="band"><div class="wrap">
     <h2>Y además</h2>
     <div class="mas">
-      <div><b>Radar y mapa del tiempo</b><br><span>Radar de Ezeiza del SMN y mapa de viento y lluvia de la región.</span></div>
       <div><b>Tracks</b><br><span>Grabá tus recorridos y guardalos en el teléfono.</span></div>
       <div><b>Día, noche y navegación</b><br><span>Tres modos de pantalla para leerla con sol o de noche a bordo.</span></div>
     </div>
