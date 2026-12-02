@@ -10,6 +10,7 @@ Portada de **Capitán RioPla**, la app náutica para navegar a vela en el Río d
 | Archivo | Para qué |
 |---|---|
 | `index.html` | La portada. Un solo archivo, sin dependencias externas. |
+| `manual/index.html` | Manual de uso, copiado del que trae la app (`CP_MANUAL_HTML`). Se ve en capitan.dev.ar/manual/. |
 | `CNAME` | Dominio propio para GitHub Pages: `capitan.dev.ar`. |
 | `.nojekyll` | Publica los archivos tal cual, sin procesar con Jekyll. |
 
@@ -20,9 +21,5 @@ En su panel lleva un registro **CNAME → `erbenzo.github.io`**. Hay que confirm
 
 El dominio va **solo en este repo**. No hay que ponerlo en `capitan-rdlp`: si la app cambia de dirección, el navegador la toma como otro sitio y se pierden los tracks guardados y la instalación.
 
-## Editar los proyectos
-
-Las tarjetas de "La familia RioPla" salen del arreglo `PROYECTOS` al final de `index.html`. Para sumar un link, completar `url`; con `url:null` la tarjeta muestra "Link en preparación".
-
 ---
-René Benzo · erbenzo@ifts24.edu.ar
+Eduardo Benzo · erbenzo@ifts24.edu.ar

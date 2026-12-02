@@ -102,7 +102,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
     <p class="lead">El tablero para salir a vela en el Río de la Plata, entre San Fernando, San Isidro y Buenos Aires: viento, marea, corriente y carta, en el celular.</p>
     <div class="cta">
       <a class="btn pri" id="abrir" href="https://erbenzo.github.io/capitan-rdlp/">Abrir la app</a>
-      <a class="btn sec" href="#instalar">Cómo instalarla</a>
+      <a class="btn sec" href="manual/">Manual de uso</a>
     </div>
   </div></div>
   <div class="fig" aria-hidden="true">
@@ -221,11 +221,6 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
     <p class="fuentes">Datos de SHN, SMN, INA, Club Náutico San Isidro, METAR (aviationweather.gov), Open-Meteo y aisstream.io. Gratis, sin cuenta y sin publicidad.</p>
   </div></section>
 
-  <section class="band rio"><div class="wrap">
-    <h2>La familia RioPla</h2>
-    <p class="mut" style="max-width:40em">La app y los desarrollos que la acompañan. Lo que está en pruebas puede cambiar o fallar.</p>
-    <div class="grid" id="proyectos" style="margin-top:20px"></div>
-  </div></section>
 
   <section class="band" id="instalar"><div class="wrap pasos">
     <div>
@@ -237,6 +232,9 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
         <li>Elegí <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>.</li>
       </ol>
       <p style="margin-top:12px;color:var(--mut)">En iPhone: Safari, botón Compartir, <b>Agregar a inicio</b>.</p>
+      <h3 style="margin-top:28px">Manual de uso</h3>
+      <p>Explica cada pantalla: el tablero, el semáforo, las mareas, el Contramaestre y la carta. También está dentro de la app, en el botón <b>?</b> del tablero.</p>
+      <a class="btn pri" href="manual/">Abrir el manual</a>
     </div>
     <div class="aviso">
       <h3>Antes de largar amarras</h3>
@@ -247,25 +245,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
 </main>
 
 <footer class="band"><div class="wrap row">
-  <div><b style="color:var(--ink)">René Benzo</b> · velero <i>Cachafaz</i></div>
+  <div><b style="color:var(--ink)">Eduardo Benzo</b> · velero <i>Cachafaz</i></div>
   <div>Contacto: <a href="mailto:erbenzo@ifts24.edu.ar">erbenzo@ifts24.edu.ar</a></div>
   <div>capitan.dev.ar · 2026</div>
 </div></footer>
 
 <script>
 {
-  /* Proyectos: completar url cuando estén definidas (null = sin link todavía) */
-  const PROYECTOS = [
-    {n:'Capitán RioPla', st:'prod', d:'La app: tablero, Contramaestre, carta, radioavisos y tracks.', url:'https://erbenzo.github.io/capitan-rdlp/', lk:'Abrir la app'},
-    {n:'rdlp-lab', st:'prueba', d:'Laboratorio donde se prueban los módulos nuevos antes de pasar a la app.', url:'https://github.com/erbenzo/rdlp-lab', lk:'Ver en GitHub'}
-  ];
-  const ST = {prod:'En producción', prueba:'En pruebas', diseno:'En diseño'};
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('proyectos').innerHTML = PROYECTOS.map(p =>
-    '<article class="card"><span class="st ' + p.st + '">' + ST[p.st] + '</span><h3>' + esc(p.n) + '</h3><p>' + esc(p.d) + '</p>' +
-    (p.url ? '<a class="lk" href="' + esc(p.url) + '">' + esc(p.lk) + ' →</a>' : '<span class="nolk">Link en preparación</span>') +
-    '</article>').join('');
-
   /* Olas: sembradas para que salgan siempre iguales */
   let s = 7;
   const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
