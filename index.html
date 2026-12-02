@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capitán RioPla</title>
+<meta name="description" content="Capitán RioPla: app náutica para navegar a vela en el Río de la Plata, entre San Fernando, San Isidro y Buenos Aires.">
+<meta name="theme-color" content="#7a5532">
+<link rel="canonical" href="https://capitan.dev.ar/">
+<meta property="og:title" content="Capitán RioPla">
+<meta property="og:description" content="App náutica para navegar a vela en el Río de la Plata, entre San Fernando, San Isidro y Buenos Aires.">
+<meta property="og:url" content="https://capitan.dev.ar/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238a5f36'/%3E%3Cpath d='M31 10v34H14z' fill='%23fff'/%3E%3Cpath d='M35 16l14 28H35z' fill='%23fff'/%3E%3Cpath d='M10 48h44l-6 7H16z' fill='%23d8322a'/%3E%3C/svg%3E">
+<style>
+/* VOICE everyday: una tarjeta de club náutico, clara y sin vueltas
+   IDEA la hoja de una carta náutica de San Fernando a Buenos Aires
+   PICTURE el río color león con el Cachafaz (queche) navegando con génova, mayor y mesana, la catedral de San Isidro y una baliza roja
+   COLOUR blanco, río león #8a5f36, cielo #cfe2ea, rojo baliza #d8322a
+   TYPE sans del sistema, pesada en títulos; mono del sistema solo para coordenadas
+   LAYOUT escena a lo ancho con el título en el cielo; en celular: título, escena, botón */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#110f0d);
+--ink:light-dark(#1c1916,#f1ebe2);
+--mut:light-dark(#5f574d,#b7ab9b);
+--sf:light-dark(#f4efe7,#1c1916);
+--ln:light-dark(#e2d9cc,#332d27);
+--rio:light-dark(#8a5f36,#6b4a2c);
+--rio2:light-dark(#6e4a29,#3e2b1b);
+--sky1:light-dark(#b9d6e2,#0e1b26);
+--sky2:light-dark(#eef4f1,#22374a);
+--costa:light-dark(#5c6b55,#1d2a24);
+--red:#d8322a;--grn:#1f8a4c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);font-weight:850}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:18px}
+h3{font-size:19px;font-weight:750;margin-bottom:6px}
+p{margin:0 0 12px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px}
+/* hero */
+.hero{position:relative;background:var(--sky2)}
+.hero .txt{padding:28px max(5vw,16px) 18px}
+.hero .lead{font-size:18px;max-width:34em;margin-top:12px}
+.fig{position:relative;height:280px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent}
+.btn.pri{background:var(--red);color:#fff}
+.btn.sec{border-color:currentColor}
+.btn:focus-visible,.lk:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn.pri:hover{background:#b9261f}
+.pos{color:var(--mut);margin-top:14px}
+@media(min-width:760px){
+.fig{height:clamp(440px,58vw,600px)}
+.hero .txt{position:absolute;z-index:2;top:0;left:0;right:0;padding-top:clamp(28px,4vw,56px)}
+.hero .txt>div{max-width:1240px;margin:0 auto}
+.hero .lead{max-width:30em}}
+/* secciones */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols ul{list-style:none;padding:0;margin:0}
+.cols li{padding:10px 0;border-top:1px solid var(--ln)}
+.cols li b{display:block}
+.cols li span{color:var(--mut)}
+.col h3{display:flex;gap:10px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.fuentes{margin-top:26px;color:var(--mut)}
+.rio{background:var(--rio);color:#fbf5ec}
+.rio .mut{color:#e6d6c2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--bg);color:var(--ink);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.card p{color:var(--mut);flex:1}
+.st{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.st.prod{background:#d7efe0;color:#155c33}
+.st.prueba{background:#fde7c6;color:#7a4a05}
+.st.diseno{background:#e4e1f3;color:#3d3378}
+.lk{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--red);text-decoration:none}
+.lk:hover{text-decoration:underline}
+.nolk{min-height:44px;display:flex;align-items:center;color:var(--mut);font-size:14px}
+.pasos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.pasos ol{margin:0;padding-left:1.3em}
+.pasos li{padding:6px 0}
+.aviso{background:var(--sf);border-left:4px solid var(--red);padding:16px 18px;border-radius:0 10px 10px 0}
+footer{border-top:1px solid var(--ln);color:var(--mut)}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:760px){.cols,.pasos{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#boat{animation:mece 6s ease-in-out infinite;transform-origin:430px 470px;transform-box:view-box}}
+@keyframes mece{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(4px)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt"><div>
+    <h1>Capitán RioPla</h1>
+    <p class="lead">El tablero para salir a vela en el Río de la Plata, entre San Fernando, San Isidro y Buenos Aires: viento, marea, corriente y carta, en el celular.</p>
+    <div class="cta">
+      <a class="btn pri" id="abrir" href="https://erbenzo.github.io/capitan-rdlp/">Abrir la app</a>
+      <a class="btn sec" href="#instalar">Cómo instalarla</a>
+    </div>
+  </div></div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky1)"/></linearGradient>
+        <linearGradient id="gRio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--rio)"/><stop offset="1" stop-color="var(--rio2)"/></linearGradient>
+        <linearGradient id="gVela" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient>
+        <path id="ola" d="M0 0 q9 -5 18 0 t18 0" fill="none" stroke-linecap="round"/>
+        <g id="kb">
+          <!-- jarcia -->
+          <g stroke="#6b655d" stroke-width="1.2" fill="none" opacity=".75">
+            <path d="M400 135 L372 446 M400 135 L428 446 M400 135 L500 232 M500 232 L566 444 M500 232 L486 436 M500 232 L514 436"/>
+          </g>
+          <!-- palos y crucetas -->
+          <rect x="397" y="130" width="6" height="318" fill="#d9d4cc"/>
+          <rect x="397" y="130" width="2" height="318" fill="#fff" opacity=".7"/>
+          <path d="M378 252 H422 M484 318 H516" stroke="#bdb7ad" stroke-width="3"/>
+          <rect x="497.5" y="228" width="5" height="210" fill="#d9d4cc"/>
+          <path d="M400 130 l20 6 l-20 6z" fill="var(--red)"/>
+          <!-- botavaras -->
+          <path d="M403 410 L490 406 M503 418 L564 414" stroke="#9a948b" stroke-width="3" stroke-linecap="round"/>
+          <!-- mayor -->
+          <path d="M404 144 Q474 282 489 405 L404 410z" fill="url(#gVela)"/>
+          <path d="M404 144 Q474 282 489 405 L470 406 Q456 290 404 144z" fill="#000" opacity=".07"/>
+          <path d="M404 220 Q440 232 452 246 M404 300 Q452 312 470 326" stroke="#c9c2b6" stroke-width="1" fill="none"/>
+          <!-- mesana -->
+          <path d="M503 238 Q550 330 564 413 L503 417z" fill="url(#gVela)"/>
+          <path d="M503 238 Q550 330 564 413 L550 414 Q538 330 503 238z" fill="#000" opacity=".07"/>
+          <!-- génova con banda UV en la baluma y el pujamen -->
+          <path d="M266 428 L397 142 Q432 290 424 426 Q344 434 266 428z" fill="url(#gVela)"/>
+          <path d="M397 142 Q432 290 424 426" stroke="#14705e" stroke-width="6" fill="none"/>
+          <path d="M266 428 Q344 434 424 426" stroke="#14705e" stroke-width="5" fill="none"/>
+          <path d="M266 428 L397 142 L352 300z" fill="#fff" opacity=".35"/>
+          <path d="M330 300 Q372 316 404 300 M300 372 Q356 388 414 372" stroke="#c9c2b6" stroke-width="1" fill="none"/>
+          <!-- púlpitos y bauprés -->
+          <path d="M300 438 L262 430" stroke="#9a948b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M272 426 L318 418 L340 440 M290 424 L296 438 M318 418 L322 442" stroke="#cfcac2" stroke-width="2" fill="none"/>
+          <path d="M540 444 L544 412 H578 L570 444 M560 412 V444" stroke="#cfcac2" stroke-width="2" fill="none"/>
+          <!-- casco -->
+          <path d="M300 438 Q430 453 566 444 L560 470 Q450 484 340 479 Q314 466 300 438z" fill="url(#gVela)"/>
+          <path d="M300 438 Q430 453 566 444 L565 448 Q430 457 304 444z" fill="#fff"/>
+          <path d="M310 447 Q430 460 564 452" stroke="#0f4a3e" stroke-width="2" fill="none"/>
+          <path d="M334 474 Q450 479 562 464 L560 470 Q450 484 340 479z" fill="#0f4a3e"/>
+          <g fill="#3a3a38"><ellipse cx="440" cy="458" rx="4.5" ry="2.6"/><ellipse cx="458" cy="458" rx="4.5" ry="2.6"/><ellipse cx="476" cy="458" rx="4.5" ry="2.6"/><ellipse cx="494" cy="457" rx="4.5" ry="2.6"/><ellipse cx="512" cy="456" rx="4.5" ry="2.6"/></g>
+          <!-- cabina y capota -->
+          <path d="M424 449 L434 436 L530 434 L542 446z" fill="#f3f0ea"/>
+          <path d="M424 449 L434 436 L440 436 L432 449z" fill="#000" opacity=".06"/>
+          <path d="M486 435 Q496 418 518 419 L524 434z" fill="#14705e"/>
+          <path d="M490 433 Q498 423 512 422 L514 430z" fill="#cfe4e0" opacity=".55"/>
+        </g>
+      </defs>
+      <rect width="1200" height="600" fill="url(#gSky)"/>
+      <circle cx="1110" cy="120" r="44" fill="#fff" opacity=".3"/>
+      <!-- costa de San Isidro -->
+      <g fill="var(--costa)" transform="translate(80 0)">
+        <path d="M560 372 q40-26 80-14 q30-30 70-8 q36-22 70 2 q40-18 74 6 q34-14 66 10 q40-20 80 0 q50-12 90 8 q60-6 110 14 v12 H560z"/>
+        <rect x="868" y="300" width="44" height="64"/>
+        <path d="M876 300 L890 196 L904 300z"/>
+        <rect x="886" y="186" width="8" height="12"/>
+        <rect x="920" y="326" width="34" height="38"/>
+      </g>
+      <rect x="0" y="380" width="1200" height="220" fill="url(#gRio)"/>
+      <rect x="0" y="380" width="1200" height="3" fill="#fff" opacity=".25"/>
+      <use href="#kb" transform="translate(250 958) scale(1 -1)" opacity=".15"/>
+      <g id="olas" stroke="#f3e3cd"></g>
+      <!-- baliza roja (IALA B, estribor) -->
+      <g transform="translate(300 404)">
+        <ellipse cx="0" cy="40" rx="30" ry="7" fill="#000" opacity=".22"/>
+        <rect x="-14" y="-6" width="28" height="44" rx="3" fill="var(--red)"/>
+        <rect x="-14" y="-6" width="9" height="44" fill="#fff" opacity=".22"/>
+        <path d="M-12 -6 L0 -36 L12 -6z" fill="var(--red)"/>
+        <path d="M-12 -6 L0 -36 L-4 -6z" fill="#fff" opacity=".22"/>
+        <rect x="-2" y="-52" width="4" height="18" fill="#2b2622"/>
+      </g>
+      <!-- el Cachafaz: queche fondeado -->
+      <g transform="translate(250 0)">
+        <path d="M556 468 Q650 470 790 494 L778 499 Q650 486 556 482z" fill="#f3e3cd" opacity=".45"/>
+        <path d="M296 468 Q312 486 352 482 Q320 478 306 462z" fill="#fff" opacity=".7"/>
+        <use href="#kb" id="boat"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="band"><div class="wrap">
+    <h2>Qué tiene</h2>
+    <div class="cols">
+      <div class="col">
+        <h3><span class="dot" style="background:var(--red)"></span>Antes de salir</h3>
+        <ul>
+          <li><b>Semáforo de salida</b><span>Evalúa viento, rachas, nivel del río, niebla, tormenta y pampero, y te dice si conviene salir.</span></li>
+          <li><b>Viento medido y pronóstico</b><span>Estaciones de la costa (CNSI, METAR) y modelos GFS y ECMWF hora por hora.</span></li>
+          <li><b>Contramaestre</b><span>Planificador de ventanas de salida para la semana, con plan de ida y vuelta.</span></li>
+          <li><b>Radar y mapa del tiempo</b><span>Radar de Ezeiza del SMN y mapa de viento y lluvia de la región.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="dot" style="background:var(--rio)"></span>El río</h3>
+        <ul>
+          <li><b>Mareas y nivel</b><span>Pronóstico del SHN, mareógrafo de San Isidro y modelo del INA para San Fernando.</span></li>
+          <li><b>Corriente del Canal Costanero</b><span>Estimada a partir de la diferencia de nivel entre San Fernando y Buenos Aires.</span></li>
+          <li><b>Radioavisos</b><span>Avisos a los navegantes del SHN, ordenados por importancia.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="dot" style="background:var(--grn)"></span>A bordo</h3>
+        <ul>
+          <li><b>Carta</b><span>Tu posición, barcos con AIS, balizas UNEN, pecios y anillos de distancia según tu velocidad.</span></li>
+          <li><b>Alarmas</b><span>Garreo en el fondeo y riesgo de colisión (CPA).</span></li>
+          <li><b>Tracks</b><span>Grabá y guardá tus recorridos en el teléfono.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fuentes">Datos de SHN, SMN, INA, Club Náutico San Isidro, METAR (aviationweather.gov), Open-Meteo y aisstream.io. Gratis, sin cuenta y sin publicidad.</p>
+  </div></section>
+
+  <section class="band rio"><div class="wrap">
+    <h2>La familia RioPla</h2>
+    <p class="mut" style="max-width:40em">La app y los desarrollos que la acompañan. Lo que está en pruebas puede cambiar o fallar.</p>
+    <div class="grid" id="proyectos" style="margin-top:20px"></div>
+  </div></section>
+
+  <section class="band" id="instalar"><div class="wrap pasos">
+    <div>
+      <h2>Instalala en el celular</h2>
+      <p>Es una app web: no hace falta tienda. Una vez instalada se abre a pantalla completa, como cualquier app.</p>
+      <ol>
+        <li>Abrí la app en Chrome desde Android.</li>
+        <li>Tocá el menú <b>⋮</b> arriba a la derecha.</li>
+        <li>Elegí <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>.</li>
+      </ol>
+      <p style="margin-top:12px;color:var(--mut)">En iPhone: Safari, botón Compartir, <b>Agregar a inicio</b>.</p>
+    </div>
+    <div class="aviso">
+      <h3>Antes de largar amarras</h3>
+      <p>Capitán RioPla es una ayuda para planificar y navegar. No reemplaza las cartas oficiales, los partes del SHN ni las indicaciones de Prefectura Naval. Las decisiones a bordo son del patrón.</p>
+      <p class="mono" style="margin:0;color:var(--mut)">34°28′ S · 58°30′ O · San Isidro</p>
+    </div>
+  </div></section>
+</main>
+
+<footer class="band"><div class="wrap row">
+  <div><b style="color:var(--ink)">René Benzo</b> · velero <i>Cachafaz</i></div>
+  <div>Contacto: <a href="mailto:erbenzo@ifts24.edu.ar">erbenzo@ifts24.edu.ar</a></div>
+  <div>capitan.dev.ar · 2026</div>
+</div></footer>
+
+<script>
+{
+  /* Proyectos: completar url cuando estén definidas (null = sin link todavía) */
+  const PROYECTOS = [
+    {n:'Capitán RioPla', st:'prod', d:'La app: tablero, Contramaestre, carta, radioavisos y tracks.', url:'https://erbenzo.github.io/capitan-rdlp/', lk:'Abrir la app'},
+    {n:'RIOPLA Flota', st:'prueba', d:'Ver en el mapa a los otros barcos que usan la app, como un AIS por internet.', url:null, lk:'Probar la demo'},
+    {n:'rdlp-lab', st:'prueba', d:'Laboratorio donde se prueban los módulos nuevos antes de pasar a la app.', url:'https://github.com/erbenzo/rdlp-lab', lk:'Ver en GitHub'},
+    {n:'CachafazAP', st:'diseno', d:'Piloto automático casero para caña, con ESP32 y actuador lineal, manejado desde la app por Bluetooth.', url:null, lk:'Ver especificación'}
+  ];
+  const ST = {prod:'En producción', prueba:'En pruebas', diseno:'En diseño'};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('proyectos').innerHTML = PROYECTOS.map(p =>
+    '<article class="card"><span class="st ' + p.st + '">' + ST[p.st] + '</span><h3>' + esc(p.n) + '</h3><p>' + esc(p.d) + '</p>' +
+    (p.url ? '<a class="lk" href="' + esc(p.url) + '">' + esc(p.lk) + ' →</a>' : '<span class="nolk">Link en preparación</span>') +
+    '</article>').join('');
+
+  /* Olas: sembradas para que salgan siempre iguales */
+  let s = 7;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let o = '';
+  for (let i = 0; i < 150; i++) {
+    const y = 392 + rnd() ** 1.6 * 200;
+    const k = (y - 380) / 220;
+    const x = rnd() * 1240 - 20;
+    const sc = (0.5 + k * 1.3).toFixed(2);
+    o += '<use href="#ola" transform="translate(' + x.toFixed(0) + ' ' + y.toFixed(0) + ') scale(' + sc + ')" stroke-width="' + (2 / sc).toFixed(2) + '" opacity="' + (0.25 + k * 0.35).toFixed(2) + '"/>';
+  }
+  document.getElementById('olas').innerHTML = o;
+}
+</script>
+</body>
+</html>
