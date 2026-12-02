@@ -148,6 +148,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
           <path d="M310 447 Q430 460 564 452" stroke="#0f4a3e" stroke-width="2" fill="none"/>
           <path d="M334 474 Q450 479 562 464 L560 470 Q450 484 340 479z" fill="#0f4a3e"/>
           <g fill="#3a3a38"><ellipse cx="440" cy="458" rx="4.5" ry="2.6"/><ellipse cx="458" cy="458" rx="4.5" ry="2.6"/><ellipse cx="476" cy="458" rx="4.5" ry="2.6"/><ellipse cx="494" cy="457" rx="4.5" ry="2.6"/><ellipse cx="512" cy="456" rx="4.5" ry="2.6"/></g>
+          <text x="334" y="468" font-size="17" font-style="italic" font-weight="700" fill="#0f4a3e" font-family="Georgia,'Times New Roman',serif" transform="rotate(4 334 468)">Cachafaz</text>
+          <!-- bandera argentina en el asta de popa -->
+          <path d="M566 446 L586 386" stroke="#8f887e" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M584 387 Q593 384 602 387 T620 387 L620 395 Q611 398 602 395 T584 395Z" fill="#74acdf"><animate attributeName="d" values="M584 387 Q593 384 602 387 T620 387 L620 395 Q611 398 602 395 T584 395Z;M584 387 Q593 390 602 387 T620 387 L620 395 Q611 392 602 395 T584 395Z;M584 387 Q593 384 602 387 T620 387 L620 395 Q611 398 602 395 T584 395Z" dur="1.4s" repeatCount="indefinite"/></path>
+          <path d="M584 395 Q593 392 602 395 T620 395 L620 403 Q611 406 602 403 T584 403Z" fill="#ffffff"><animate attributeName="d" values="M584 395 Q593 392 602 395 T620 395 L620 403 Q611 406 602 403 T584 403Z;M584 395 Q593 398 602 395 T620 395 L620 403 Q611 400 602 403 T584 403Z;M584 395 Q593 392 602 395 T620 395 L620 403 Q611 406 602 403 T584 403Z" dur="1.4s" repeatCount="indefinite"/></path>
+          <path d="M584 403 Q593 400 602 403 T620 403 L620 411 Q611 414 602 411 T584 411Z" fill="#74acdf"><animate attributeName="d" values="M584 403 Q593 400 602 403 T620 403 L620 411 Q611 414 602 411 T584 411Z;M584 403 Q593 406 602 403 T620 403 L620 411 Q611 408 602 411 T584 411Z;M584 403 Q593 400 602 403 T620 403 L620 411 Q611 414 602 411 T584 411Z" dur="1.4s" repeatCount="indefinite"/></path>
+          <circle cx="602" cy="399" r="2.6" fill="#f6b40e"/>
           <!-- cabina y capota -->
           <path d="M424 449 L434 436 L530 434 L542 446z" fill="#f3f0ea"/>
           <path d="M424 449 L434 436 L440 436 L432 449z" fill="#000" opacity=".06"/>
@@ -264,6 +271,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
     o += '<use href="#ola" transform="translate(' + x.toFixed(0) + ' ' + y.toFixed(0) + ') scale(' + sc + ')" stroke-width="' + (2 / sc).toFixed(2) + '" opacity="' + (0.25 + k * 0.35).toFixed(2) + '"/>';
   }
   document.getElementById('olas').innerHTML = o;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.fig svg').pauseAnimations();
 }
 </script>
 </body>
