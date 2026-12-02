@@ -257,9 +257,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
   /* Proyectos: completar url cuando estén definidas (null = sin link todavía) */
   const PROYECTOS = [
     {n:'Capitán RioPla', st:'prod', d:'La app: tablero, Contramaestre, carta, radioavisos y tracks.', url:'https://erbenzo.github.io/capitan-rdlp/', lk:'Abrir la app'},
-    {n:'RIOPLA Flota', st:'prueba', d:'Ver en el mapa a los otros barcos que usan la app, como un AIS por internet.', url:null, lk:'Probar la demo'},
-    {n:'rdlp-lab', st:'prueba', d:'Laboratorio donde se prueban los módulos nuevos antes de pasar a la app.', url:'https://github.com/erbenzo/rdlp-lab', lk:'Ver en GitHub'},
-    {n:'CachafazAP', st:'diseno', d:'Piloto automático casero para caña, con ESP32 y actuador lineal, manejado desde la app por Bluetooth.', url:null, lk:'Ver especificación'}
+    {n:'rdlp-lab', st:'prueba', d:'Laboratorio donde se prueban los módulos nuevos antes de pasar a la app.', url:'https://github.com/erbenzo/rdlp-lab', lk:'Ver en GitHub'}
   ];
   const ST = {prod:'En producción', prueba:'En pruebas', diseno:'En diseño'};
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
