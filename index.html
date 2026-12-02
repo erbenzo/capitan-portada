@@ -89,6 +89,38 @@ p{margin:0 0 12px}
 .aviso{background:var(--sf);border-left:4px solid var(--red);padding:16px 18px;border-radius:0 10px 10px 0}
 footer{border-top:1px solid var(--ln);color:var(--mut)}
 footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+/* capturas */
+.dev{background:#141210;border-radius:30px;padding:9px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55),inset 0 0 0 1px #3a342e}
+.dev img{display:block;width:100%;height:auto;border-radius:22px}
+.dev.ancho{border-radius:26px;padding:10px 14px}
+.dev.ancho img{border-radius:14px}
+.cap{margin:10px 0 0;font-size:14px;color:inherit;opacity:.8;text-align:center}
+.carta{background:var(--rio);color:#fbf5ec}
+.carta .lead2{font-size:18px;max-width:40em;margin-bottom:28px}
+.escena{display:grid;grid-template-columns:minmax(0,3.3fr) minmax(0,1fr);align-items:center;gap:0}
+.escena .dev.cel{margin-left:-14%;position:relative}
+.carta-pie{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:40px}
+.carta ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.carta li{padding:12px 0;border-top:1px solid rgba(255,255,255,.22)}
+.carta li b{display:block}
+.carta li span{color:#ead9c4}
+.carta-pie .dev{max-width:280px;justify-self:center;width:100%}
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1040px;margin:0 auto}
+.feat.rev>.txt{order:2}
+.feat .dev{max-width:300px;width:100%;justify-self:center}
+.feat p{font-size:17px}
+.feat .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--rio);margin-bottom:8px}
+.alt{background:var(--sf)}
+.mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mas div{border-top:2px solid var(--rio);padding-top:12px}
+.mas span{color:var(--mut)}
+@media(max-width:760px){
+.escena{grid-template-columns:minmax(0,1fr)}
+.escena .dev.cel{margin:-60px 0 0;width:58%;justify-self:center}
+.carta-pie,.feat,.mas{grid-template-columns:minmax(0,1fr)}
+.carta ul{grid-template-columns:minmax(0,1fr)}
+.feat.rev>.txt{order:0}
+.feat .dev,.carta-pie .dev{width:72%}}
 @media(max-width:760px){.cols,.pasos{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){#boat{animation:mece 6s ease-in-out infinite;transform-origin:430px 470px;transform-box:view-box}}
 @keyframes mece{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(4px)}}
@@ -213,38 +245,56 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
 </header>
 
 <main>
-  <section class="band"><div class="wrap">
-    <h2>Qué tiene</h2>
-    <div class="cols">
-      <div class="col">
-        <h3><span class="dot" style="background:var(--red)"></span>Antes de salir</h3>
-        <ul>
-          <li><b>Semáforo de salida</b><span>Evalúa viento, rachas, nivel del río, niebla, tormenta y pampero, y te dice si conviene salir.</span></li>
-          <li><b>Viento medido y pronóstico</b><span>Estaciones de la costa (CNSI, METAR) y modelos GFS y ECMWF hora por hora.</span></li>
-          <li><b>Contramaestre</b><span>Planificador de ventanas de salida para la semana, con plan de ida y vuelta.</span></li>
-          <li><b>Radar y mapa del tiempo</b><span>Radar de Ezeiza del SMN y mapa de viento y lluvia de la región.</span></li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3><span class="dot" style="background:var(--rio)"></span>El río</h3>
-        <ul>
-          <li><b>Mareas y nivel</b><span>Pronóstico del SHN, mareógrafo de San Isidro y modelo del INA para San Fernando.</span></li>
-          <li><b>Corriente del Canal Costanero</b><span>Estimada a partir de la diferencia de nivel entre San Fernando y Buenos Aires.</span></li>
-          <li><b>Radioavisos</b><span>Avisos a los navegantes del SHN, ordenados por importancia.</span></li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3><span class="dot" style="background:var(--grn)"></span>A bordo</h3>
-        <ul>
-          <li><b>Carta</b><span>Tu posición, barcos con AIS, balizas UNEN, pecios y anillos de distancia según tu velocidad.</span></li>
-          <li><b>Alarmas</b><span>Garreo en el fondeo y riesgo de colisión (CPA).</span></li>
-          <li><b>Tracks</b><span>Grabá y guardá tus recorridos en el teléfono.</span></li>
-        </ul>
-      </div>
+  <section class="band carta" id="carta"><div class="wrap">
+    <h2>La carta náutica del Río de la Plata</h2>
+    <p class="lead2">Balizas, canales, barcos y alarmas sobre el mapa, con tu posición por GPS. Se usa en el celular vertical, o de costado en la tablet y la compu, con los datos a los lados.</p>
+    <div class="escena">
+      <figure class="dev ancho" style="margin:0"><img src="img/carta-horizontal.jpg" alt="Carta en pantalla ancha: estaciones, boyado y el Pilote Norden con viento de 17 nudos" loading="lazy"></figure>
+      <figure class="dev cel" style="margin:0"><img src="img/carta-canal.jpg" alt="Carta en el celular: corredor del Canal Costanero frente a San Isidro con alarma de fuera de canal" loading="lazy"></figure>
+    </div>
+    <div class="carta-pie">
+      <ul>
+        <li><b>Boyado UNEN y del canal</b><span>Las balizas del Canal Costanero y del Mitre, con el corredor dibujado sobre la carta.</span></li>
+        <li><b>Alarma de fuera de canal</b><span>Si te salís del corredor, la carta lo avisa y te dice a cuántos metros del eje estás.</span></li>
+        <li><b>Viento en el mapa</b><span>Tocás una estación, como el Pilote Norden, y ves el viento y su dirección.</span></li>
+        <li><b>Alarma de fondeo</b><span>Fijás el punto y un radio de guardia de 3 a 16 m: si garreás, suena.</span></li>
+        <li><b>Barcos y peligros</b><span>Buques con AIS, pecios y zonas peligrosas, cada uno con su botón.</span></li>
+        <li><b>Velocidad y rumbo</b><span>SOG y COG siempre a la vista, con norte arriba o rumbo arriba.</span></li>
+      </ul>
+      <figure class="dev cel" style="margin:0"><img src="img/carta-fondeo.jpg" alt="Alarma de fondeo con radio de guardia de 3, 6, 9 o 16 metros" loading="lazy"></figure>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="feat">
+    <div class="txt"><span class="tag">Tablero</span><h2>Lo que está pasando ahora</h2><p>Viento medido, ráfagas, presión, temperatura, visibilidad y marea, por zona: Buenos Aires, San Isidro, San Fernando y Pilote Norden.</p><p>Cada dato dice de dónde sale (METAR de Aeroparque, estación del Club Náutico San Isidro) y hacia dónde va en las próximas 3 horas. Arriba de todo, un semáforo te dice si conviene salir.</p></div>
+    <figure class="dev cel" style="margin:0"><img src="img/tablero.jpg" alt="Tablero de Buenos Aires: viento 8 nudos, ráfagas 22,4, presión 1020 hPa y marea 2,59 m" loading="lazy"></figure>
+  </div></section>
+  <section class="band alt"><div class="feat rev">
+    <div class="txt"><span class="tag">Mareas y corriente</span><h2>El río, medido y pronosticado</h2><p>El mareógrafo real de San Fernando y Buenos Aires junto al pronóstico corregido del SHN, con la próxima pleamar marcada.</p><p>Debajo, el nivel del río Luján según el modelo del INA y la corriente estimada del Canal Costanero, para saber si vas a favor o en contra.</p></div>
+    <figure class="dev cel" style="margin:0"><img src="img/mareas.jpg" alt="Gráfico de mareas del SHN con la marea medida y el pronóstico corregido hasta la pleamar de 3,50 m" loading="lazy"></figure>
+  </div></section>
+  <section class="band"><div class="feat">
+    <div class="txt"><span class="tag">Contramaestre</span><h2>¿Puedo salir hoy?</h2><p>Un asistente que lee el pronóstico por vos: ventanas de salida, plan de hoy y mañana y el mejor día para vela.</p><p>También evalúa travesías (cruce a Colonia, Canal Costanero, río Luján y Delta) y los riesgos de acá: sudestada, pampero, niebla y crecida.</p></div>
+    <figure class="dev cel" style="margin:0"><img src="img/contramaestre.jpg" alt="Pantalla del Contramaestre con las consultas de decisión, condiciones, tendencias, travesías y riesgos" loading="lazy"></figure>
+  </div></section>
+  <section class="band alt"><div class="feat rev">
+    <div class="txt"><span class="tag">Oleaje y cielo</span><h2>Las próximas 72 horas</h2><p>La altura y el período de la ola en Buenos Aires, calculados con el método SMB a partir del viento pronosticado.</p><p>La nubosidad por capas, hora por hora, con el mejor momento de cielo marcado.</p></div>
+    <figure class="dev cel" style="margin:0"><img src="img/oleaje-cielo.jpg" alt="Gráficos de oleaje y nubosidad de Buenos Aires para 72 horas" loading="lazy"></figure>
+  </div></section>
+  <section class="band"><div class="feat">
+    <div class="txt"><span class="tag">Radioavisos</span><h2>Los avisos del SHN, ordenados</h2><p>Los avisos a los navegantes del Servicio de Hidrografía Naval, separados en críticos y de precaución: balizamiento, dragados, buceo y embarcaciones hundidas.</p></div>
+    <figure class="dev cel" style="margin:0"><img src="img/radioavisos.jpg" alt="Radioavisos del SHN agrupados en críticos y de precaución" loading="lazy"></figure>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <h2>Y además</h2>
+    <div class="mas">
+      <div><b>Radar y mapa del tiempo</b><br><span>Radar de Ezeiza del SMN y mapa de viento y lluvia de la región.</span></div>
+      <div><b>Tracks</b><br><span>Grabá tus recorridos y guardalos en el teléfono.</span></div>
+      <div><b>Día, noche y navegación</b><br><span>Tres modos de pantalla para leerla con sol o de noche a bordo.</span></div>
     </div>
     <p class="fuentes">Datos de SHN, SMN, INA, Club Náutico San Isidro, METAR (aviationweather.gov), Open-Meteo y aisstream.io. Gratis, sin cuenta y sin publicidad.</p>
   </div></section>
-
 
   <section class="band" id="instalar"><div class="wrap pasos">
     <div>
