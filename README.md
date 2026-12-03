@@ -10,7 +10,7 @@ Portada de **Capitán RioPla**, la app náutica para navegar a vela en el Río d
 | Archivo | Para qué |
 |---|---|
 | `index.html` | La portada. Un solo archivo, sin dependencias externas. |
-| `manual/index.html` | Manual de uso, copiado del que trae la app (`CP_MANUAL_HTML`). Se ve en capitan.dev.ar/manual/. |
+| `manual/index.html` | Manual de uso, copiado del que trae la app (`CP_MANUAL_HTML` de `capitan-rdlp`). Al cambiar el manual en la app, hay que volver a copiarlo. Se ve en capitan.dev.ar/manual/. |
 | `img/` | Capturas de la app (JPEG livianos). En la horizontal están tapadas las coordenadas GPS. |
 | `CNAME` | Dominio propio para GitHub Pages: `capitan.dev.ar`. |
 | `.nojekyll` | Publica los archivos tal cual, sin procesar con Jekyll. |
