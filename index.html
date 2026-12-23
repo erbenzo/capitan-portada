@@ -122,8 +122,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
 .feat.rev>.txt{order:0}
 .feat .dev,.carta-pie .dev{width:72%}}
 @media(max-width:760px){.cols,.pasos{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){#boat{animation:mece 6s ease-in-out infinite;transform-origin:430px 470px;transform-box:view-box}}
-@keyframes mece{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(4px)}}
+@media(prefers-reduced-motion:no-preference){.navega{animation:navega 140s linear -55.8s infinite}}
+@keyframes navega{from{transform:translateX(690px)}to{transform:translateX(-1040px)}}
 </style>
 </head>
 <body>
@@ -144,7 +144,10 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
         <linearGradient id="gRio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--rio)"/><stop offset="1" stop-color="var(--rio2)"/></linearGradient>
         <linearGradient id="gVela" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient>
         <path id="ola" d="M0 0 q9 -5 18 0 t18 0" fill="none" stroke-linecap="round"/>
-        <g id="kb">
+        <g id="kb"><g transform="rotate(3.5 433 478)">
+          <!-- escora: el viento lo acuesta un poco y lo mece -->
+          <animateTransform attributeName="transform" type="rotate" values="2.5 433 478;4.8 433 478;2.5 433 478" dur="8s" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 2.5;0 0" dur="5.3s" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" additive="sum" repeatCount="indefinite"/>
           <!-- jarcia -->
           <g stroke="#6b655d" stroke-width="1.2" fill="none" opacity=".75">
             <path d="M400 135 L372 446 M400 135 L428 446 M400 135 L500 232 M500 232 L566 444 M500 232 L486 436 M500 232 L514 436"/>
@@ -222,7 +225,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
             <path d="M547 404 L541 405 L547 406z" fill="#1c1916"/>
             <circle cx="551" cy="407.5" r="1" fill="#1c1916"/>
           </g>
-        </g>
+        </g></g>
       </defs>
       <rect width="1200" height="600" fill="url(#gSky)"/>
       <circle cx="1110" cy="120" r="44" fill="#fff" opacity=".3"/>
@@ -236,7 +239,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
       </g>
       <rect x="0" y="380" width="1200" height="220" fill="url(#gRio)"/>
       <rect x="0" y="380" width="1200" height="3" fill="#fff" opacity=".25"/>
-      <use href="#kb" transform="translate(250 958) scale(1 -1)" opacity=".15"/>
+      <g class="navega"><use href="#kb" transform="translate(250 958) scale(1 -1)" opacity=".15"/></g>
       <g id="olas" stroke="#f3e3cd"></g>
       <!-- baliza roja (IALA B, estribor) -->
       <g transform="translate(300 404)">
@@ -247,12 +250,12 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwe
         <path d="M-12 -6 L0 -36 L-4 -6z" fill="#fff" opacity=".22"/>
         <rect x="-2" y="-52" width="4" height="18" fill="#2b2622"/>
       </g>
-      <!-- el Cachafaz: queche fondeado -->
-      <g transform="translate(250 0)">
+      <!-- el Cachafaz navegando: cruza despacio de derecha a izquierda -->
+      <g class="navega"><g transform="translate(250 0)">
         <path d="M556 468 Q650 470 790 494 L778 499 Q650 486 556 482z" fill="#f3e3cd" opacity=".45"/>
         <path d="M296 468 Q312 486 352 482 Q320 478 306 462z" fill="#fff" opacity=".7"/>
         <use href="#kb" id="boat"/>
-      </g>
+      </g></g>
     </svg>
   </div>
 </header>
