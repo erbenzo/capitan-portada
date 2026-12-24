@@ -23,4 +23,4 @@ En su panel lleva un registro **CNAME → `erbenzo.github.io`**. Hay que confirm
 El dominio va **solo en este repo**. No hay que ponerlo en `capitan-rdlp`: si la app cambia de dirección, el navegador la toma como otro sitio y se pierden los tracks guardados y la instalación.
 
 ---
-Eduardo Benzo · erbenzo@ifts24.edu.ar
+Eduardo Benzo
